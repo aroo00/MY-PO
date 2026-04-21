@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVIRO — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #b8974a;
+    --gold-light: #d4b06a;
+    --cream: #f7f4ef;
+    --dark: #0e0e0e;
+    --dark2: #1a1a1a;
+    --mid: #3a3a3a;
+    --muted: #888;
+    --border: rgba(184,151,74,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5vw;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* Hamburger for mobile */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(184,151,74,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 80% at 90% 10%, rgba(184,151,74,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    left: 5vw;
+    top: 50%;
+    width: 1px;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    transform: translateY(-50%) translateX(-40px);
+    animation: fadeSlideIn 1.5s 0.5s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeSlideIn {
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 800px;
+    margin-left: 8vw;
+    animation: heroReveal 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes heroReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    line-height: 2;
+    max-width: 380px;
+    text-transform: uppercase;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: gap 0.3s;
+  }
+  .hero-cta:hover { gap: 1.8rem; }
+  .hero-cta::after {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .hero-cta:hover::after { width: 80px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    right: 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 8rem 5vw; }
+
+  .section-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--dark2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: rgba(247,244,239,0.65);
+    line-height: 2.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: var(--gold); }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .stat-card:hover::after { transform: scaleX(1); }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* VENTURES */
+  .ventures-section { background: var(--dark); }
+
+  .ventures-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+
+  .venture-card {
+    background: var(--dark2);
+    padding: 3rem 2.5rem;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .venture-card:hover {
+    border-color: var(--border);
+    transform: translateY(-4px);
+  }
+
+  .venture-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(184,151,74,0.08);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .venture-card:hover .venture-num { color: rgba(184,151,74,0.15); }
+
+  .venture-icon {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    transition: width 0.3s;
+  }
+  .venture-card:hover .venture-icon { width: 60px; }
+
+  .venture-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .venture-desc {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: rgba(247,244,239,0.5);
+    line-height: 2;
+  }
+  .venture-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: var(--dark2);
+    text-align: center;
+    padding: 10rem 10vw;
+  }
+
+  .philosophy-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--cream);
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    position: relative;
+  }
+  .philosophy-quote::before {
+    content: '"';
+    font-size: 8rem;
+    color: rgba(184,151,74,0.1);
+    position: absolute;
+    top: -2rem;
+    left: -2rem;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .philosophy-author {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* CONTACT */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6vw;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(247,244,239,0.6);
+    line-height: 2.2;
+    margin-bottom: 3rem;
+  }
+
+  .contact-detail { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .contact-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .contact-item-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-item-value {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 0; }
+
+  .form-group {
+    position: relative;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    transition: border-color 0.3s;
+  }
+  .form-group:last-of-type { border-bottom: 1px solid var(--border); }
+  .form-group:focus-within { border-color: var(--gold); z-index: 1; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 1.2rem 1.5rem 0.3rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 1.5rem 1.2rem;
+    resize: none;
+  }
+
+  .form-group textarea { height: 120px; }
+
+  .submit-btn {
+    margin-top: 2rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    padding: 1.2rem 3rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    width: 100%;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 3rem 0;
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SUCCESS MESSAGE */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 3rem;
+    border: 1px solid var(--gold);
+  }
+  .form-success p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .form-success span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 4rem; }
+    .ventures-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact { grid-template-columns: 1fr; gap: 4rem; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--dark); padding: 2rem 5vw; gap: 1.5rem; }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+    nav { position: fixed; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .ventures-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .hero-content { margin-left: 0; }
+    .philosophy { padding: 6rem 5vw; }
+    .philosophy-quote::before { font-size: 5rem; left: 0; top: -1rem; }
+    section { padding: 5rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">V<span>I</span>V<span>I</span>RO</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#philosophy">Vision</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Business &amp; Entrepreneurship</p>
+    <h1 class="hero-title">
+      Built on<br>
+      <em>Vision.</em><br>
+      Driven by<br>Excellence.
+    </h1>
+    <p class="hero-sub">
+      Creating ventures that define<br>
+      industries and leave a legacy.
+    </p>
+    <a href="#ventures" class="hero-cta">Explore my work</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <p class="section-label">About VIVIRO</p>
+    <h2 class="section-title">Crafting businesses that stand the test of time.</h2>
+    <div class="gold-divider"></div>
+    <p>A forward-thinking entrepreneur with an unwavering commitment to quality, innovation, and the relentless pursuit of excellence. Every venture is a statement — not just a business.</p>
+    <p>From ideation to execution, the philosophy remains constant: build what endures, lead with purpose, and let results speak louder than words.</p>
+  </div>
+  <div class="about-stats reveal">
+    <div class="stat-card">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Years in Business</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Ventures Built</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Industries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Ambition</div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTURES -->
+<section class="ventures-section" id="ventures">
+  <p class="section-label reveal">My Ventures</p>
+  <h2 class="section-title reveal">Selected Work</h2>
+  <div class="ventures-grid">
+    <div class="venture-card reveal">
+      <div class="venture-num">01</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Strategic Growth</h3>
+      <p class="venture-desc">Building scalable business models that dominate markets and create lasting competitive advantages.</p>
+      <span class="venture-tag">Strategy</span>
+    </div>
+    <div class="venture-card reveal">
+      <div class="venture-num">02</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Investment Portfolio</h3>
+      <p class="venture-desc">Curated investments across high-growth sectors, identifying opportunities before the market does.</p>
+      <span class="venture-tag">Finance</span>
+    </div>
+    <div class="venture-card reveal">
+      <div class="venture-num">03</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Brand Architecture</h3>
+      <p class="venture-desc">Crafting brand identities that command respect, inspire loyalty, and transcend trends.</p>
+      <span class="venture-tag">Branding</span>
+    </div>
+    <div class="venture-card reveal">
+      <div class="venture-num">04</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Market Expansion</h3>
+      <p class="venture-desc">Opening new territories and unlocking markets with precision-driven go-to-market strategies.</p>
+      <span class="venture-tag">Operations</span>
+    </div>
+    <div class="venture-card reveal">
+      <div class="venture-num">05</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Advisory &amp; Mentorship</h3>
+      <p class="venture-desc">Guiding the next generation of entrepreneurs with decades of hard-won business wisdom.</p>
+      <span class="venture-tag">Consulting</span>
+    </div>
+    <div class="venture-card reveal">
+      <div class="venture-num">06</div>
+      <div class="venture-icon"></div>
+      <h3 class="venture-title">Innovation Labs</h3>
+      <p class="venture-desc">Incubating breakthrough ideas and transforming vision into ventures that disrupt industries.</p>
+      <span class="venture-tag">Innovation</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <p class="section-label reveal" style="justify-content:center;">Philosophy</p>
+  <blockquote class="philosophy-quote reveal">
+    The measure of an entrepreneur is not the size of their empire, but the depth of their vision and the integrity of their journey.
+  </blockquote>
+  <p class="philosophy-author reveal">— VIVIRO</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" style="background: var(--dark2);">
+  <div class="contact-info reveal">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Let's build something extraordinary.</h2>
+    <div class="gold-divider"></div>
+    <p>Whether you're exploring a partnership, seeking strategic advice, or ready to embark on a new venture — the conversation starts here.</p>
+    <div class="contact-detail">
+      <div class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <span class="contact-item-value">hello@viviro.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Location</span>
+        <span class="contact-item-value">Colombo, Sri Lanka</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Availability</span>
+        <span class="contact-item-value">Open to select partnerships</span>
+      </div>
+    </div>
+  </div>
+  <div class="reveal">
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <label for="fname">Your Name</label>
+        <input type="text" id="fname" placeholder="Full name" required>
+      </div>
+      <div class="form-group">
+        <label for="femail">Email Address</label>
+        <input type="email" id="femail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="fsubject">Subject</label>
+        <input type="text" id="fsubject" placeholder="Partnership / Inquiry">
+      </div>
+      <div class="form-group">
+        <label for="fmessage">Message</label>
+        <textarea id="fmessage" placeholder="Tell me about your vision..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <p>Message Received</p>
+      <span>We'll be in touch shortly</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VIVIRO</div>
+  <p class="footer-copy">© 2025 VIVIRO · All Rights Reserved</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+  document.querySelectorAll('a, button, .venture-card, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='50px'; ring.style.height='50px'; ring.style.opacity='0.8'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='0.5'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Nav toggle (mobile)
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.style.background = window.scrollY > 80
+      ? 'rgba(14,14,14,0.97)'
+      : 'linear-gradient(to bottom, rgba(14,14,14,0.95), transparent)';
+  });
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    const s = document.getElementById('formSuccess');
+    s.style.display = 'block';
+    setTimeout(() => {
+      s.style.display = 'none';
+      document.getElementById('contactForm').style.display = 'flex';
+      document.getElementById('contactForm').reset();
+    }, 4000);
+  });
+</script>
+</body>
+</html>
